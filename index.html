@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel search apps: market analysis</title>
+<meta name="description" content="Independent teardown of the in-app hotel search results page on MakeMyTrip, Booking.com and Skyscanner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F172A'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Swaps a missing screenshot for a grey tile showing its file name.
+  function showPlaceholder(img) {
+    var tile = document.createElement('div');
+    tile.className = 'placeholder';
+    tile.textContent = img.getAttribute('src').split('/').pop();
+    var link = img.closest('a');
+    if (link) link.removeAttribute('href');
+    img.replaceWith(tile);
+  }
+</script>
+<style>
+  :root {
+    --navy: #0F172A;
+    --body: #475569;
+    --line: #E6E9EE;
+    --page: #F5F6F8;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  .mmt { --ink: #A33A3A; --tint: #F6E3E1; }
+  .booking { --ink: #2F5A8F; --tint: #E2EBF5; }
+  .skyscanner { --ink: #2E7D73; --tint: #DDF0EC; }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--page);
+  }
+  h1, h2, h3, h4 { color: var(--navy); font-weight: 700; text-wrap: balance; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid #2F5A8F; outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1168px; margin: 0 auto; padding: 0 24px; }
+  .card { background: #fff; border-radius: 24px; box-shadow: var(--shadow); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(245, 246, 248, 0.94); backdrop-filter: blur(10px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
+  .brand { color: var(--navy); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .links { display: flex; gap: 4px; }
+  .links a { padding: 8px 12px; border-radius: 999px; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .links a:hover { background: #fff; color: var(--navy); }
+
+  /* Hero */
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 48px; padding-bottom: 64px; }
+  .label { font-size: 14px; }
+  h1 { font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; margin: 16px 0 20px; }
+  .lede { font-size: 18px; max-width: 30em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
+  .chip { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; font-weight: 700; }
+  .meta { font-size: 13px; max-width: 40em; overflow-wrap: anywhere; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hero-tile { position: relative; }
+  .hero-tile.tall { grid-row: span 2; }
+  .hero-tile img, .hero-tile .placeholder { height: 260px; }
+  .hero-tile.tall img, .hero-tile.tall .placeholder { height: 540px; }
+  .float { position: absolute; bottom: 18px; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-size: 13px; font-weight: 700; line-height: 1.4; max-width: 190px; }
+  .float span { display: block; color: var(--ink); }
+  .hero-tile .float { right: -14px; }
+  .hero-tile.tall .float { right: auto; left: -18px; bottom: 44px; }
+
+  /* Image tiles */
+  img { display: block; width: 100%; object-fit: cover; object-position: top; border-radius: 16px; background: #E5E7EB; }
+  .placeholder { display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px; border-radius: 16px; background: #E5E7EB; color: #4B5563; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+
+  /* Sections */
+  section { scroll-margin-top: 72px; }
+  .block { padding: 56px 0; }
+  h2 { font-size: 36px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .intro { max-width: 44em; }
+  .block .wrap > .intro { margin-bottom: 32px; }
+
+  /* Summary */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  .verdict { background: var(--tint); border-radius: 24px; padding: 28px; color: #334155; }
+  .verdict h3 { color: var(--ink); font-size: 16px; }
+  .verdict .word { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--navy); margin: 4px 0 14px; }
+  .note { margin-top: 24px; padding: 24px 28px; }
+
+  /* Tables */
+  .table { padding: 12px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.5; text-align: left; }
+  th, td { padding: 16px 18px; vertical-align: top; }
+  tbody th { color: var(--navy); font-weight: 700; }
+  tbody tr + tr > * { border-top: 1px solid var(--line); }
+  .compare { table-layout: fixed; }
+  .compare col:first-child { width: 19%; }
+  .compare thead th { color: var(--ink); background: var(--tint); font-size: 17px; }
+  .compare thead td { padding: 0; }
+  .compare thead th { border-radius: 16px 16px 0 0; border-left: 6px solid #fff; border-right: 6px solid #fff; }
+  .compare td { padding-left: 24px; }
+  .metrics thead th { color: var(--navy); background: var(--page); font-size: 14px; }
+  .metrics thead th:first-child { border-radius: 14px 0 0 14px; }
+  .metrics thead th:last-child { border-radius: 0 14px 14px 0; }
+  .metrics tbody tr:first-child > * { border-top: 0; }
+  .metrics th:first-child { width: 36%; }
+  .metrics th:last-child { width: 20%; }
+
+  /* Deep dive */
+  .app { margin-top: 40px; }
+  .app-name { display: inline-block; padding: 8px 20px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 18px; margin-bottom: 16px; }
+  .obs { display: grid; grid-template-columns: 0.8fr 1fr 1.25fr; gap: 24px; align-items: center; padding: 12px 12px 12px 28px; margin-bottom: 12px; }
+  .obs h4 { font-size: 18px; line-height: 1.35; }
+  .obs strong { display: block; font-size: 13px; color: var(--navy); }
+  .obs .take { align-self: stretch; background: var(--tint); border-radius: 16px; padding: 16px 20px; color: #334155; }
+  .obs .take strong { color: var(--ink); }
+  .obs .saw { padding: 12px 0; }
+
+  /* Screenshots */
+  .shots { display: grid; grid-template-columns: 240px 1fr; gap: 32px; margin-top: 40px; align-items: start; }
+  .shots .app-name { justify-self: start; position: sticky; top: 92px; }
+  .gallery { columns: 2; column-gap: 20px; max-width: 720px; }
+  figure { break-inside: avoid; padding-bottom: 24px; }
+  figure a { display: block; border-radius: 16px; }
+  figure img { aspect-ratio: 4 / 5; }
+  figure.long img { aspect-ratio: 5 / 8; }
+  figure .placeholder { aspect-ratio: 4 / 3; }
+  figure.long .placeholder { aspect-ratio: 1; }
+  figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+
+  /* Recommendation */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rec { padding: 32px; }
+  .rec h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .rec dt { color: var(--ink); font-weight: 700; font-size: 14px; }
+  .rec dd { margin: 2px 0 16px; }
+  .rec dd:last-child { margin-bottom: 0; }
+
+  footer { padding: 40px 0 56px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; }
+  footer a { color: var(--navy); font-weight: 700; }
+
+  @media (max-width: 1020px) {
+    .hero .wrap { gap: 40px; }
+    h1 { font-size: 44px; }
+    .nav .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-top: 12px; padding-bottom: 8px; }
+    .links { width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -12px; }
+    .links::-webkit-scrollbar { display: none; }
+    section { scroll-margin-top: 92px; }
+    .shots { grid-template-columns: 1fr; gap: 8px; }
+    .shots .app-name { position: static; }
+  }
+
+  @media (max-width: 767px) {
+    .wrap { padding: 0 20px; }
+    .hero .wrap, .hero-grid, .three, .two, .obs { grid-template-columns: 1fr; }
+    .hero .wrap { padding-top: 32px; padding-bottom: 32px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .block { padding: 40px 0; }
+    .hero-tile.tall { grid-row: auto; }
+    .hero-tile img, .hero-tile .placeholder { height: 280px; }
+    .hero-tile.tall img, .hero-tile.tall .placeholder { height: 400px; }
+    .hero-tile .float { right: -8px; }
+    .hero-tile.tall .float { left: -8px; }
+    .obs { gap: 8px; padding: 24px 12px 12px; }
+    .obs h4, .obs .saw { padding-left: 12px; padding-right: 12px; }
+    .gallery { columns: 1; }
+    .rec { padding: 24px; }
+    footer .wrap { flex-direction: column; }
+
+    /* Tables become stacked blocks */
+    table, tbody, tr, tbody th, tbody td { display: block; width: auto !important; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table { padding: 8px 20px; }
+    tbody tr { padding: 20px 0; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    tbody tr + tr > * { border-top: 0; }
+    tbody th { padding: 0 0 8px; font-size: 17px; }
+    tbody td, .compare td { padding: 6px 0; }
+    tbody td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 700; color: var(--ink, var(--navy)); }
+    .compare td { background: var(--tint); border-radius: 14px; padding: 12px 16px; margin-top: 8px; color: #334155; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Hotel search apps: market analysis</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#summary">Summary</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#deep-dive">Deep dive</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#recommendation">Recommendation</a>
+      <a href="#metrics">Metrics</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="label">Independent research &middot; in-app only</p>
+      <h1>What happens after you hit search.</h1>
+      <p class="lede">A teardown of the hotel search results page on MakeMyTrip, Booking.com and Skyscanner.</p>
+      <div class="chips">
+        <span class="chip mmt">MakeMyTrip</span>
+        <span class="chip booking">Booking.com</span>
+        <span class="chip skyscanner">Skyscanner</span>
+      </div>
+      <!-- Fill in the square-bracket placeholders below -->
+      <p class="meta">Scope: mobile apps only, post-search results page. Search used: [CITY], [DATES], [GUESTS]. Device: [ANDROID/iOS]. Researched: [MONTH YEAR].</p>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-tile tall mmt">
+        <img src="images/mmt/mmt-vibe-postlogin.png" alt="MakeMyTrip results page after login with a vibe selected" onerror="showPlaceholder(this)">
+        <p class="float"><span>MMT:</span> Rated by Women label</p>
+      </div>
+      <div class="hero-tile booking">
+        <img src="images/booking/booking-results.png" alt="Booking.com results page with single-image cards" onerror="showPlaceholder(this)">
+        <p class="float"><span>Booking.com:</span> 60%+ bed-first photos</p>
+      </div>
+      <div class="hero-tile skyscanner">
+        <img src="images/skyscanner/skyscanner-gallery.png" alt="Skyscanner card with a swipeable image gallery" onerror="showPlaceholder(this)">
+        <p class="float"><span>Skyscanner:</span> 5+ swipeable images per card</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <h2>Executive summary</h2>
+    <div class="three">
+      <article class="verdict mmt">
+        <h3>MakeMyTrip</h3>
+        <p class="word">Curates</p>
+        <p>A storefront with rich media, personalisation after login, and premium properties up top.</p>
+      </article>
+      <article class="verdict booking">
+        <h3>Booking.com</h3>
+        <p class="word">Rushes</p>
+        <p>Lean single-image cards, scarcity labels and an app-only price, built for a fast decision.</p>
+      </article>
+      <article class="verdict skyscanner">
+        <h3>Skyscanner</h3>
+        <p class="word">Transparent</p>
+        <p>The results page is the decision page: price context, partner choice and the booking hand-off all happen on the card.</p>
+      </article>
+    </div>
+    <p class="card note">MMT and Booking.com are OTAs that need you to book inside their app. Skyscanner is a metasearch that earns when you click through to a partner, which is why it can afford to show competitors' prices.</p>
+  </div>
+</section>
+
+<section class="block" id="comparison">
+  <div class="wrap">
+    <h2>Same search, three apps</h2>
+    <p class="intro">Nine dimensions, compared side by side.</p>
+    <div class="card table">
+      <table class="compare">
+        <colgroup><col><col><col><col></colgroup>
+        <thead>
+          <tr><td></td><th scope="col" class="mmt">MakeMyTrip</th><th scope="col" class="booking">Booking.com</th><th scope="col" class="skyscanner">Skyscanner</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Job of the page</th><td class="mmt" data-label="MakeMyTrip">Lead to an MMT booking</td><td class="booking" data-label="Booking.com">Lead to a Booking.com booking</td><td class="skyscanner" data-label="Skyscanner">Lead to a click-out to a partner</td></tr>
+          <tr><th scope="row">Ranking as seen</th><td class="mmt" data-label="MakeMyTrip">Structured, premium-first</td><td class="booking" data-label="Booking.com">No visible pattern</td><td class="skyscanner" data-label="Skyscanner">Not observed</td></tr>
+          <tr><th scope="row">Personalisation</th><td class="mmt" data-label="MakeMyTrip">Strong after login (vibe, gender); weak before</td><td class="booking" data-label="Booking.com">No visible change after login</td><td class="skyscanner" data-label="Skyscanner">Not observed</td></tr>
+          <tr><th scope="row">Card media</th><td class="mmt" data-label="MakeMyTrip">Images, plus video shorts between listings</td><td class="booking" data-label="Booking.com">One image, mostly bed shots</td><td class="skyscanner" data-label="Skyscanner">Five or more swipeable images</td></tr>
+          <tr><th scope="row">Price messaging</th><td class="mmt" data-label="MakeMyTrip">Value-adds such as F&amp;B and happy hours</td><td class="booking" data-label="Booking.com">App-only prices</td><td class="skyscanner" data-label="Skyscanner">Lowest price with partner name, plus a price trend versus usual</td></tr>
+          <tr><th scope="row">Trust signals</th><td class="mmt" data-label="MakeMyTrip">Rated by Women label</td><td class="booking" data-label="Booking.com">Not observed</td><td class="skyscanner" data-label="Skyscanner">Choice of known partners</td></tr>
+          <tr><th scope="row">Persuasion</th><td class="mmt" data-label="MakeMyTrip">Premium placement, perks on cards</td><td class="booking" data-label="Booking.com">Scarcity labels</td><td class="skyscanner" data-label="Skyscanner">Little; honest even when prices are high</td></tr>
+          <tr><th scope="row">Decision aids</th><td class="mmt" data-label="MakeMyTrip">Side-by-side hotel comparison</td><td class="booking" data-label="Booking.com">None observed</td><td class="skyscanner" data-label="Skyscanner">Partner price dropdown, price trend scale</td></tr>
+          <tr><th scope="row">Path to booking</th><td class="mmt" data-label="MakeMyTrip">Card, then hotel details, then booking</td><td class="booking" data-label="Booking.com">Card, then hotel details, then booking</td><td class="skyscanner" data-label="Skyscanner">Card, then partner site in an in-app web view</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="deep-dive">
+  <div class="wrap">
+    <h2>Deep dive</h2>
+    <p class="intro">What I saw in each app, and my product take on it.</p>
+
+    <div class="app mmt">
+      <h3 class="app-name">MakeMyTrip</h3>
+      <article class="card obs"><h4>Vibe-based recommendations</h4><p class="saw"><strong>What I saw</strong>Results change with the selected vibe, but only after login.</p><p class="take"><strong>PM take</strong>Before login the vibe chips do nothing visible, which breaks the UI's promise exactly where first impressions form.</p></article>
+      <article class="card obs"><h4>Women-centric recommendations</h4><p class="saw"><strong>What I saw</strong>After login, recommendations use the gender saved in the profile.</p><p class="take"><strong>PM take</strong>Relevant for women travellers, but gender is a proxy; this works better as an opt-in or a filter.</p></article>
+      <article class="card obs"><h4>Rated by Women label</h4><p class="saw"><strong>What I saw</strong>A separate label on listings.</p><p class="take"><strong>PM take</strong>A trust signal no other app here has. It needs enough reviews behind it to be credible.</p></article>
+      <article class="card obs"><h4>Property video shorts</h4><p class="saw"><strong>What I saw</strong>Short videos between listings.</p><p class="take"><strong>PM take</strong>A feel for the property without opening it. Needs to prove it lifts bookings, not just time spent.</p></article>
+      <article class="card obs"><h4>Additional offerings</h4><p class="saw"><strong>What I saw</strong>Happy hours, F&amp;B inclusions and perks on cards.</p><p class="take"><strong>PM take</strong>Shows value beyond price; risk of cluttered cards.</p></article>
+      <article class="card obs"><h4>Hotel comparison</h4><p class="saw"><strong>What I saw</strong>Select several hotels and compare them side by side, independent of the wishlist.</p><p class="take"><strong>PM take</strong>The best decision aid of the three apps.</p></article>
+      <article class="card obs"><h4>Listing order</h4><p class="saw"><strong>What I saw</strong>Structured, with premium properties near the top.</p><p class="take"><strong>PM take</strong>Good for premium discovery, but budget users have to scroll or filter more.</p></article>
+    </div>
+
+    <div class="app booking">
+      <h3 class="app-name">Booking.com</h3>
+      <article class="card obs"><h4>Mobile-only pricing</h4><p class="saw"><strong>What I saw</strong>Exclusive app prices.</p><p class="take"><strong>PM take</strong>Drives installs and in-app bookings; trust suffers if the gap is small.</p></article>
+      <article class="card obs"><h4>Urgency labels</h4><p class="saw"><strong>What I saw</strong>"Only 3 left" and "Only 4 left" across listings.</p><p class="take"><strong>PM take</strong>A proven lever, but when it appears on every card users stop noticing it and start doubting it.</p></article>
+      <article class="card obs"><h4>Listing order</h4><p class="saw"><strong>What I saw</strong>No visible ranking pattern.</p><p class="take"><strong>PM take</strong>Likely an ML ranking that looks random from outside. Users can't tell why a hotel is first.</p></article>
+      <article class="card obs"><h4>Single-image cards</h4><p class="saw"><strong>What I saw</strong>One image per listing.</p><p class="take"><strong>PM take</strong>Fast and consistent, but one bad first photo means a relevant property gets skipped.</p></article>
+      <article class="card obs"><h4>Bed-centric imagery</h4><p class="saw"><strong>What I saw</strong>60%+ of listings lead with a bed shot; most of the rest show the exterior.</p><p class="take"><strong>PM take</strong>Misses users who choose on views, ambience or amenities.</p></article>
+      <article class="card obs"><h4>Pre- vs post-login</h4><p class="saw"><strong>What I saw</strong>No noticeable change after login.</p><p class="take"><strong>PM take</strong>A missed chance to personalise discovery.</p></article>
+    </div>
+
+    <div class="app skyscanner">
+      <h3 class="app-name">Skyscanner</h3>
+      <article class="card obs"><h4>Price trend indicator</h4><p class="saw"><strong>What I saw</strong>A banner saying prices are higher or lower than usual, with a seasonal scale.</p><p class="take"><strong>PM take</strong>Builds trust, but "higher than usual" can cause drop-offs unless paired with a next step.</p></article>
+      <article class="card obs"><h4>Lowest price discovery</h4><p class="saw"><strong>What I saw</strong>Each card shows the lowest price and the partner offering it.</p><p class="take"><strong>PM take</strong>The core value, right on the card.</p></article>
+      <article class="card obs"><h4>Partner price comparison</h4><p class="saw"><strong>What I saw</strong>A dropdown of other partners and their prices.</p><p class="take"><strong>PM take</strong>Users choose on price and on trust in the platform.</p></article>
+      <article class="card obs"><h4>Swipeable images</h4><p class="saw"><strong>What I saw</strong>At least five images per card.</p><p class="take"><strong>PM take</strong>Better decisions without opening each listing.</p></article>
+      <article class="card obs"><h4>Direct redirection</h4><p class="saw"><strong>What I saw</strong>Booking CTAs on the card for every partner.</p><p class="take"><strong>PM take</strong>The shortest funnel, but users may skip reviews and policies.</p></article>
+      <article class="card obs"><h4>In-app redirection</h4><p class="saw"><strong>What I saw</strong>Partner sites open inside the app.</p><p class="take"><strong>PM take</strong>Less app switching, but saved logins and payment details may not carry over.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="intro">Tiles are cropped to fit. Select one to open the full screenshot.</p>
+
+    <div class="shots mmt">
+      <h3 class="app-name">MakeMyTrip</h3>
+      <div class="gallery">
+        <figure class="long"><a href="images/mmt/mmt-vibe-prelogin.png"><img src="images/mmt/mmt-vibe-prelogin.png" alt="MakeMyTrip results page, logged out, vibe selected" onerror="showPlaceholder(this)"></a><figcaption>Logged out, vibe selected</figcaption></figure>
+        <figure><a href="images/mmt/mmt-vibe-postlogin.png"><img src="images/mmt/mmt-vibe-postlogin.png" alt="MakeMyTrip results page, logged in, same vibe" onerror="showPlaceholder(this)"></a><figcaption>Same vibe, logged in, changed results</figcaption></figure>
+        <figure><a href="images/mmt/mmt-women-recs.png"><img src="images/mmt/mmt-women-recs.png" alt="MakeMyTrip women-centric recommendations" onerror="showPlaceholder(this)"></a><figcaption>Women-centric recommendations</figcaption></figure>
+        <figure class="long"><a href="images/mmt/mmt-rated-by-women.png"><img src="images/mmt/mmt-rated-by-women.png" alt="MakeMyTrip card with the Rated by Women label" onerror="showPlaceholder(this)"></a><figcaption>Rated by Women label on a card</figcaption></figure>
+        <figure class="long"><a href="images/mmt/mmt-video-short.png"><img style="object-position: 50% 45%" src="images/mmt/mmt-video-short.png" alt="MakeMyTrip video shorts between hotel listings" onerror="showPlaceholder(this)"></a><figcaption>Video shorts between listings</figcaption></figure>
+        <figure><a href="images/mmt/mmt-offerings.png"><img src="images/mmt/mmt-offerings.png" alt="MakeMyTrip card showing perks" onerror="showPlaceholder(this)"></a><figcaption>Perks on a card: happy hours, F&amp;B</figcaption></figure>
+        <figure><a href="images/mmt/mmt-compare.png"><img style="object-position: 50% 70%" src="images/mmt/mmt-compare.png" alt="MakeMyTrip side-by-side comparison of two hotels" onerror="showPlaceholder(this)"></a><figcaption>Hotel comparison</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="shots booking">
+      <h3 class="app-name">Booking.com</h3>
+      <div class="gallery">
+        <figure class="long"><a href="images/booking/booking-results.png"><img src="images/booking/booking-results.png" alt="Booking.com results page with single-image cards" onerror="showPlaceholder(this)"></a><figcaption>Results page with single-image cards</figcaption></figure>
+        <figure><a href="images/booking/booking-mobile-price.png"><img src="images/booking/booking-mobile-price.png" alt="Booking.com app-only price label" onerror="showPlaceholder(this)"></a><figcaption>App-only price label</figcaption></figure>
+        <figure><a href="images/booking/booking-urgency.png"><img src="images/booking/booking-urgency.png" alt="Booking.com urgency label" onerror="showPlaceholder(this)"></a><figcaption>Urgency labels</figcaption></figure>
+        <figure><a href="images/booking/booking-postlogin.png"><img src="images/booking/booking-postlogin.png" alt="Booking.com results page after login" onerror="showPlaceholder(this)"></a><figcaption>Logged in, nothing changes</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="shots skyscanner">
+      <h3 class="app-name">Skyscanner</h3>
+      <div class="gallery">
+        <figure class="long"><a href="images/skyscanner/skyscanner-price-trend.png"><img style="object-position: bottom" src="images/skyscanner/skyscanner-price-trend.png" alt="Skyscanner price trend banner and scale" onerror="showPlaceholder(this)"></a><figcaption>Price trend banner and scale</figcaption></figure>
+        <figure><a href="images/skyscanner/skyscanner-lowest-price.png"><img style="object-position: 50% 35%" src="images/skyscanner/skyscanner-lowest-price.png" alt="Skyscanner card with lowest price and partner prices" onerror="showPlaceholder(this)"></a><figcaption>Lowest price on the card</figcaption></figure>
+        <figure class="long"><a href="images/skyscanner/skyscanner-partners.png"><img style="object-position: 50% 35%" src="images/skyscanner/skyscanner-partners.png" alt="Skyscanner partner price dropdown, opened" onerror="showPlaceholder(this)"></a><figcaption>Partner price dropdown, opened</figcaption></figure>
+        <figure><a href="images/skyscanner/skyscanner-gallery.png"><img src="images/skyscanner/skyscanner-gallery.png" alt="Skyscanner swipeable image gallery on a card" onerror="showPlaceholder(this)"></a><figcaption>Swipeable image gallery on a card</figcaption></figure>
+        <figure><a href="images/skyscanner/skyscanner-inapp-redirect.png"><img src="images/skyscanner/skyscanner-inapp-redirect.png" alt="Partner site opened inside the Skyscanner app" onerror="showPlaceholder(this)"></a><figcaption>Partner site opened inside the app</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="recommendation">
+  <div class="wrap">
+    <h2>How Booking.com can win</h2>
+    <p class="intro">Of the three, Booking.com has the most room to improve. MMT already has a lot built for the Indian market, and Skyscanner is a metasearch with little in-app booking experience to improve.</p>
+    <div class="two booking">
+      <article class="card rec">
+        <h3>1. Make images do more of the deciding</h3>
+        <dl>
+          <dt>Problem</dt><dd>One image per card, mostly bed shots, so relevant properties get skipped.</dd>
+          <dt>Proposal</dt><dd>A swipeable gallery of at least five images, like Skyscanner, or a smarter primary image that leads with the exterior or the property's best feature.</dd>
+          <dt>Watch out for</dt><dd>Load time and data use.</dd>
+          <dt>Measure</dt><dd>Results-to-details click-through rate, and bookings per search.</dd>
+        </dl>
+      </article>
+      <article class="card rec">
+        <h3>2. Give users a reason to log in</h3>
+        <dl>
+          <dt>Problem</dt><dd>Nothing changes after login.</dd>
+          <dt>Proposal</dt><dd>Personalised sorting and recommendations, plus traveller-specific ratings (solo, family, business, women), inspired by MMT's women-centric recommendations and Rated by Women label.</dd>
+          <dt>Measure</dt><dd>Login rate from the results page, and the gap in bookings between logged-in and logged-out users.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="metrics">
+  <div class="wrap">
+    <h2>Metrics to track</h2>
+    <p class="intro">What I would measure to know whether each results page is working.</p>
+    <div class="card table">
+      <table class="metrics">
+        <thead><tr><th scope="col">Metric</th><th scope="col">What it tells you</th><th scope="col">Most relevant for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Search-to-booking (OTAs) or search-to-click-out (Skyscanner)</th><td data-label="What it tells you">Whether the page produces the outcome the business earns on</td><td data-label="Most relevant for">All three</td></tr>
+          <tr><th scope="row">Results-to-details click-through rate</th><td data-label="What it tells you">How well cards earn a tap</td><td data-label="Most relevant for">MMT, Booking.com</td></tr>
+          <tr><th scope="row">Scroll depth before first tap</th><td data-label="What it tells you">Whether ranking puts relevant hotels high enough</td><td data-label="Most relevant for">MMT, Booking.com</td></tr>
+          <tr><th scope="row">Filter and sort usage</th><td data-label="What it tells you">Users overriding the ranking</td><td data-label="Most relevant for">All three</td></tr>
+          <tr><th scope="row">Logged-in vs logged-out conversion gap</th><td data-label="What it tells you">What personalisation is worth</td><td data-label="Most relevant for">MMT, Booking.com</td></tr>
+          <tr><th scope="row">Comparison usage and comparison-to-booking</th><td data-label="What it tells you">Whether the decision aid helps or adds a step</td><td data-label="Most relevant for">MMT</td></tr>
+          <tr><th scope="row">Video short engagement and lift on click-through</th><td data-label="What it tells you">Whether video drives decisions or only time spent</td><td data-label="Most relevant for">MMT</td></tr>
+          <tr><th scope="row">Conversion lift and cancellations on urgency-label cards</th><td data-label="What it tells you">Whether scarcity is a real lever or builds regret</td><td data-label="Most relevant for">Booking.com</td></tr>
+          <tr><th scope="row">Abandonment after a higher-than-usual price banner</th><td data-label="What it tells you">The cost of price transparency</td><td data-label="Most relevant for">Skyscanner</td></tr>
+          <tr><th scope="row">Partner booking completion after click-out</th><td data-label="What it tells you">Whether skipping the details page still ends in a booking</td><td data-label="Most relevant for">Skyscanner</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Independent research by Ankita. Observations are from the mobile apps only and reflect what I saw at the time of research.</p>
+    <!-- Replace [LINKEDIN_URL] with your full profile link, starting with https:// -->
+    <p><a href="[LINKEDIN_URL]">LinkedIn</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
