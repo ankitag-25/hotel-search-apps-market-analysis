@@ -70,14 +70,20 @@
   .chip { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; font-weight: 700; }
   .meta { font-size: 13px; max-width: 40em; overflow-wrap: anywhere; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .hero-tile { position: relative; }
-  .hero-tile.tall { grid-row: span 2; }
-  .hero-tile img, .hero-tile .placeholder { height: 260px; }
-  .hero-tile.tall img, .hero-tile.tall .placeholder { height: 540px; }
-  .float { position: absolute; bottom: 18px; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-size: 13px; font-weight: 700; line-height: 1.4; max-width: 190px; }
+  .hero-tile { position: relative; aspect-ratio: 800 / 820; }
+  .hero-tile.tall { grid-row: span 2; aspect-ratio: auto; }
+  .hero-tile img, .hero-tile .placeholder { position: absolute; inset: 0; height: 100%; }
+  .hero-tile.booking img { object-position: 50% 32.9%; }
+  .hero-tile.skyscanner img { object-position: 50% 36.2%; }
+  /* Highlight on the picture, with an arrow to the label */
+  .pointer { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; }
+  .pointer .halo { stroke: #fff; stroke-width: 18; }
+  .pointer marker path { fill: var(--ink); stroke: #fff; stroke-width: 1; }
+  .float { position: absolute; width: 58%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-size: 13px; font-weight: 700; line-height: 1.4; }
   .float span { display: block; color: var(--ink); }
-  .hero-tile .float { right: -14px; }
-  .hero-tile.tall .float { right: auto; left: -18px; bottom: 44px; }
+  .mmt .float { left: -6%; top: 54%; }
+  .booking .float { left: 46%; top: 59%; }
+  .skyscanner .float { left: 46%; bottom: 48%; }
 
   /* Image tiles */
   img { display: block; width: 100%; object-fit: cover; object-position: top; border-radius: 16px; background: #E5E7EB; }
@@ -148,7 +154,7 @@
   footer a { color: var(--navy); font-weight: 700; }
 
   @media (max-width: 1020px) {
-    .hero .wrap { gap: 40px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
     h1 { font-size: 44px; }
     .nav .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding-top: 12px; padding-bottom: 8px; }
     .links { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -165,11 +171,8 @@
     .brand { font-size: 18px; }
     h2 { font-size: 28px; }
     .block { padding: 40px 0; }
-    .hero-tile.tall { grid-row: auto; }
-    .hero-tile img, .hero-tile .placeholder { height: 280px; }
-    .hero-tile.tall img, .hero-tile.tall .placeholder { height: 400px; }
-    .hero-tile .float { right: -8px; }
-    .hero-tile.tall .float { left: -8px; }
+    .hero-tile.tall { grid-row: auto; aspect-ratio: 800 / 1300; }
+    .mmt .float { top: 70.5%; }
     .app { padding: 28px 16px 16px; }
     .app h3 { padding: 0 8px; }
     .obs.wide { flex-direction: column; }
@@ -226,14 +229,29 @@
     <div class="hero-grid">
       <div class="hero-tile tall mmt">
         <img src="images/mmt/mmt-vibe-postlogin.png" alt="MakeMyTrip results page after login with a vibe selected" onerror="showPlaceholder(this)">
+        <svg class="pointer" viewBox="0 0 800 1731" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <defs><marker id="tip-mmt" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="halo" x="334" y="682" width="262" height="48" rx="14"/><rect x="334" y="682" width="262" height="48" rx="14"/>
+          <path class="halo" d="M450 738C450 830 250 790 236 888"/><path d="M450 738C450 830 250 790 236 888" marker-end="url(#tip-mmt)"/>
+        </svg>
         <p class="float"><span>MMT:</span> Rated by Women label</p>
       </div>
       <div class="hero-tile booking">
         <img src="images/booking/booking-results.png" alt="Booking.com results page with single-image cards" onerror="showPlaceholder(this)">
+        <svg class="pointer" viewBox="0 300 800 820" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <defs><marker id="tip-booking" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="halo" x="27" y="342" width="274" height="636" rx="22"/><rect x="27" y="342" width="274" height="636" rx="22"/>
+          <path class="halo" d="M310 450C470 420 580 540 580 764"/><path d="M310 450C470 420 580 540 580 764" marker-end="url(#tip-booking)"/>
+        </svg>
         <p class="float"><span>Booking.com:</span> 60%+ bed-first photos</p>
       </div>
       <div class="hero-tile skyscanner">
         <img src="images/skyscanner/skyscanner-gallery.png" alt="Skyscanner card with a swipeable image gallery" onerror="showPlaceholder(this)">
+        <svg class="pointer" viewBox="0 330 800 820" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <defs><marker id="tip-skyscanner" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="halo" x="36" y="928" width="222" height="52" rx="24"/><rect x="36" y="928" width="222" height="52" rx="24"/>
+          <path class="halo" d="M268 954C430 954 580 910 580 772"/><path d="M268 954C430 954 580 910 580 772" marker-end="url(#tip-skyscanner)"/>
+        </svg>
         <p class="float"><span>Skyscanner:</span> 5+ swipeable images per card</p>
       </div>
     </div>
