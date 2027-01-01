@@ -1,4 +1,4 @@
-# Hotel search apps: market analysis
+# Hotel Search Page : Market Analysis
 
 Independent teardown of the in-app hotel search results page on MakeMyTrip, Booking.com and Skyscanner.
 
