@@ -37,6 +37,6 @@ hotel-search-apps-market-analysis/
 
 Drop PNGs with these exact names into the matching folder, then commit and push. Until a file exists, the page shows a grey tile with its name.
 
-- `images/mmt/`: mmt-vibe-prelogin.png, mmt-vibe-postlogin.png, mmt-women-recs.png, mmt-rated-by-women.png, mmt-video-short.png, mmt-offerings.png, mmt-compare.png
+- `images/mmt/`: mmt-vibe-postlogin.png, mmt-women-recs.png, mmt-rated-by-women.png, mmt-video-short.png, mmt-offerings.png, mmt-compare.png
 - `images/booking/`: booking-results.png, booking-mobile-price.png, booking-urgency.png, booking-postlogin.png
 - `images/skyscanner/`: skyscanner-price-trend.png, skyscanner-lowest-price.png, skyscanner-partners.png, skyscanner-gallery.png, skyscanner-inapp-redirect.png
