@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hotel search apps: market analysis</title>
+<title>Hotel Search Page : Market Analysis</title>
 <meta name="description" content="Independent teardown of the in-app hotel search results page on MakeMyTrip, Booking.com and Skyscanner.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F172A'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <script>
   // Swaps a missing screenshot for a grey tile showing its file name.
   function showPlaceholder(img) {
@@ -51,10 +51,15 @@
   /* Nav */
   .nav { position: sticky; top: 0; z-index: 20; background: rgba(245, 246, 248, 0.94); backdrop-filter: blur(10px); }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-  .brand { color: var(--navy); font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .links { display: flex; gap: 4px; }
-  .links a { padding: 8px 12px; border-radius: 999px; font-size: 14px; text-decoration: none; white-space: nowrap; }
-  .links a:hover { background: #fff; color: var(--navy); }
+  .brand { color: var(--navy); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .links { display: flex; gap: 8px; }
+  .links a { padding: 8px 14px; border-radius: 999px; background: var(--pill); color: var(--navy); font-size: 14px; text-decoration: none; white-space: nowrap; transition: filter 0.15s; }
+  .links a:hover { filter: brightness(0.94); }
+  .links a:nth-child(1) { --pill: #F9D9E2; } /* baby pink */
+  .links a:nth-child(2) { --pill: #D3E5F6; } /* powder blue */
+  .links a:nth-child(3) { --pill: #C6E9E3; } /* teal */
+  .links a:nth-child(4) { --pill: #E3DBF5; } /* lavender */
+  .links a:nth-child(5) { --pill: #FBE2CD; } /* peach */
 
   /* Hero */
   .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 48px; padding-bottom: 64px; }
@@ -145,10 +150,10 @@
   @media (max-width: 1020px) {
     .hero .wrap { gap: 40px; }
     h1 { font-size: 44px; }
-    .nav .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-top: 12px; padding-bottom: 8px; }
-    .links { width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -12px; }
+    .nav .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding-top: 12px; padding-bottom: 8px; }
+    .links { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .links::-webkit-scrollbar { display: none; }
-    section { scroll-margin-top: 92px; }
+    section { scroll-margin-top: 100px; }
     .obs-grid { grid-template-columns: 1fr 1fr; }
   }
 
@@ -157,6 +162,7 @@
     .hero .wrap, .hero-grid, .three, .two, .obs-grid { grid-template-columns: 1fr; }
     .hero .wrap { padding-top: 32px; padding-bottom: 32px; }
     h1 { font-size: 36px; }
+    .brand { font-size: 18px; }
     h2 { font-size: 28px; }
     .block { padding: 40px 0; }
     .hero-tile.tall { grid-row: auto; }
@@ -191,7 +197,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Hotel search apps: market analysis</a>
+    <a class="brand" href="#top">Hotel Search Page : Market Analysis</a>
     <nav class="links" aria-label="Sections">
       <a href="#summary">Summary</a>
       <a href="#comparison">Comparison</a>
@@ -208,7 +214,7 @@
   <div class="wrap">
     <div>
       <p class="label">Independent research &middot; in-app only</p>
-      <h1>What happens after you hit search.</h1>
+      <h1>What happens after you hit search?</h1>
       <p class="lede">A teardown of the hotel search results page on MakeMyTrip, Booking.com and Skyscanner.</p>
       <div class="chips">
         <span class="chip mmt">MakeMyTrip</span>
@@ -287,38 +293,38 @@
 <section class="block" id="deep-dive">
   <div class="wrap">
     <h2>Deep dive</h2>
-    <p class="intro">What I saw in each app, and my product take on it. Images are zoomed in; select one to open the full screenshot.</p>
+    <p class="intro">Observations from each app, and my product take on them. Images are zoomed in; select one to open the full screenshot.</p>
 
     <div class="app mmt">
       <h3>MakeMyTrip</h3>
       <div class="obs-grid">
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-vibe-picker.png" style="--x:0; --y:895; --w:800"><img src="images/mmt/mmt-vibe-picker.png" alt="MakeMyTrip travel vibe picker" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Vibe-based recommendations</h4><p class="saw"><strong>What I saw</strong>Results change with the selected vibe, but only after login.</p><p class="take"><strong>PM take</strong>Before login the vibe chips do nothing visible, which breaks the UI's promise exactly where first impressions form.</p></div>
+          <div class="obs-text"><h4>Vibe-based recommendations</h4><p class="saw"><strong>Observation</strong>Results change with the selected vibe, but only after login.</p><p class="take"><strong>PM take</strong>Before login the vibe chips do nothing visible, which breaks the UI's promise exactly where first impressions form.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-women-recs.png" style="--x:0; --y:210; --w:800"><img src="images/mmt/mmt-women-recs.png" alt="MakeMyTrip hotel card shown after login" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Women-centric recommendations</h4><p class="saw"><strong>What I saw</strong>After login, recommendations use the gender saved in the profile.</p><p class="take"><strong>PM take</strong>Relevant for women travellers, but gender is a proxy; this works better as an opt-in or a filter.</p></div>
+          <div class="obs-text"><h4>Women-centric recommendations</h4><p class="saw"><strong>Observation</strong>After login, recommendations use the gender saved in the profile.</p><p class="take"><strong>PM take</strong>Relevant for women travellers, but gender is a proxy; this works better as an opt-in or a filter.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-rated-by-women.png" style="--x:30; --y:672; --w:600"><img src="images/mmt/mmt-rated-by-women.png" alt="Rated 4.6 by Women label on a MakeMyTrip card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Rated by Women label</h4><p class="saw"><strong>What I saw</strong>A separate label on listings.</p><p class="take"><strong>PM take</strong>A trust signal no other app here has. It needs enough reviews behind it to be credible.</p></div>
+          <div class="obs-text"><h4>Rated by Women label</h4><p class="saw"><strong>Observation</strong>A separate label on listings.</p><p class="take"><strong>PM take</strong>A trust signal no other app here has. It needs enough reviews behind it to be credible.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-video-short.png" style="--x:0; --y:645; --w:800"><img src="images/mmt/mmt-video-short.png" alt="Video shorts between MakeMyTrip listings" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Property video shorts</h4><p class="saw"><strong>What I saw</strong>Short videos between listings.</p><p class="take"><strong>PM take</strong>A feel for the property without opening it. Needs to prove it lifts bookings, not just time spent.</p></div>
+          <div class="obs-text"><h4>Property video shorts</h4><p class="saw"><strong>Observation</strong>Short videos between listings.</p><p class="take"><strong>PM take</strong>A feel for the property without opening it. Needs to prove it lifts bookings, not just time spent.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-offerings.png" style="--x:30; --y:858; --w:740"><img src="images/mmt/mmt-offerings.png" alt="Perks and a bank offer on a MakeMyTrip card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Additional offerings</h4><p class="saw"><strong>What I saw</strong>Happy hours, F&amp;B inclusions and perks on cards.</p><p class="take"><strong>PM take</strong>Shows value beyond price; risk of cluttered cards.</p></div>
+          <div class="obs-text"><h4>Additional offerings</h4><p class="saw"><strong>Observation</strong>Happy hours, F&amp;B inclusions and perks on cards.</p><p class="take"><strong>PM take</strong>Shows value beyond price; risk of cluttered cards.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/mmt/mmt-compare.png" style="--x:0; --y:830; --w:800"><img src="images/mmt/mmt-compare.png" alt="MakeMyTrip table comparing two hotels" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Hotel comparison</h4><p class="saw"><strong>What I saw</strong>Select several hotels and compare them side by side, independent of the wishlist.</p><p class="take"><strong>PM take</strong>The best decision aid of the three apps.</p></div>
+          <div class="obs-text"><h4>Hotel comparison</h4><p class="saw"><strong>Observation</strong>Select several hotels and compare them side by side, independent of the wishlist.</p><p class="take"><strong>PM take</strong>The best decision aid of the three apps.</p></div>
         </article>
         <article class="card obs wide">
           <a class="shot" href="images/mmt/mmt-vibe-postlogin.png" style="--x:0; --y:1331; --w:800"><img src="images/mmt/mmt-vibe-postlogin.png" alt="Holiday Inn listing near the top of MakeMyTrip results" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Listing order</h4><p class="saw"><strong>What I saw</strong>Structured, with premium properties near the top.</p><p class="take"><strong>PM take</strong>Good for premium discovery, but budget users have to scroll or filter more.</p></div>
+          <div class="obs-text"><h4>Listing order</h4><p class="saw"><strong>Observation</strong>Structured, with premium properties near the top.</p><p class="take"><strong>PM take</strong>Good for premium discovery, but budget users have to scroll or filter more.</p></div>
         </article>
       </div>
     </div>
@@ -328,27 +334,27 @@
       <div class="obs-grid">
         <article class="card obs">
           <a class="shot" href="images/booking/booking-mobile-price.png" style="--x:300; --y:440; --w:470"><img src="images/booking/booking-mobile-price.png" alt="Mobile-only price label on a Booking.com card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Mobile-only pricing</h4><p class="saw"><strong>What I saw</strong>Exclusive app prices.</p><p class="take"><strong>PM take</strong>Drives installs and in-app bookings; trust suffers if the gap is small.</p></div>
+          <div class="obs-text"><h4>Mobile-only pricing</h4><p class="saw"><strong>Observation</strong>Exclusive app prices.</p><p class="take"><strong>PM take</strong>Drives installs and in-app bookings; trust suffers if the gap is small.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/booking/booking-urgency.png" style="--x:300; --y:660; --w:490"><img src="images/booking/booking-urgency.png" alt="We have 1 left at this price label on a Booking.com card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Urgency labels</h4><p class="saw"><strong>What I saw</strong>"Only 3 left" and "Only 4 left" across listings.</p><p class="take"><strong>PM take</strong>A proven lever, but when it appears on every card users stop noticing it and start doubting it.</p></div>
+          <div class="obs-text"><h4>Urgency labels</h4><p class="saw"><strong>Observation</strong>"Only 3 left" and "Only 4 left" across listings.</p><p class="take"><strong>PM take</strong>A proven lever, but when it appears on every card users stop noticing it and start doubting it.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/booking/booking-results.png" style="--x:0; --y:85; --w:800"><img src="images/booking/booking-results.png" alt="Top of the Booking.com results list" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Listing order</h4><p class="saw"><strong>What I saw</strong>No visible ranking pattern.</p><p class="take"><strong>PM take</strong>Likely an ML ranking that looks random from outside. Users can't tell why a hotel is first.</p></div>
+          <div class="obs-text"><h4>Listing order</h4><p class="saw"><strong>Observation</strong>No visible ranking pattern.</p><p class="take"><strong>PM take</strong>Likely an ML ranking that looks random from outside. Users can't tell why a hotel is first.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/booking/booking-results.png" style="--x:0; --y:1000; --w:800"><img src="images/booking/booking-results.png" alt="Booking.com card with one image" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Single-image cards</h4><p class="saw"><strong>What I saw</strong>One image per listing.</p><p class="take"><strong>PM take</strong>Fast and consistent, but one bad first photo means a relevant property gets skipped.</p></div>
+          <div class="obs-text"><h4>Single-image cards</h4><p class="saw"><strong>Observation</strong>One image per listing.</p><p class="take"><strong>PM take</strong>Fast and consistent, but one bad first photo means a relevant property gets skipped.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/booking/booking-results.png" style="--x:31; --y:625; --w:266"><img src="images/booking/booking-results.png" alt="Bed photo leading a Booking.com card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Bed-centric imagery</h4><p class="saw"><strong>What I saw</strong>60%+ of listings lead with a bed shot; most of the rest show the exterior.</p><p class="take"><strong>PM take</strong>Misses users who choose on views, ambience or amenities.</p></div>
+          <div class="obs-text"><h4>Bed-centric imagery</h4><p class="saw"><strong>Observation</strong>60%+ of listings lead with a bed shot; most of the rest show the exterior.</p><p class="take"><strong>PM take</strong>Misses users who choose on views, ambience or amenities.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/booking/booking-postlogin.png" style="--x:0; --y:330; --w:800"><img src="images/booking/booking-postlogin.png" alt="Booking.com results card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Pre- vs post-login</h4><p class="saw"><strong>What I saw</strong>No noticeable change after login.</p><p class="take"><strong>PM take</strong>A missed chance to personalise discovery.</p></div>
+          <div class="obs-text"><h4>Pre- vs post-login</h4><p class="saw"><strong>Observation</strong>No noticeable change after login.</p><p class="take"><strong>PM take</strong>A missed chance to personalise discovery.</p></div>
         </article>
       </div>
     </div>
@@ -358,27 +364,27 @@
       <div class="obs-grid">
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-price-trend.png" style="--x:0; --y:1125; --w:800"><img src="images/skyscanner/skyscanner-price-trend.png" alt="Skyscanner panel saying prices are lower than usual, with a scale" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Price trend indicator</h4><p class="saw"><strong>What I saw</strong>A banner saying prices are higher or lower than usual, with a seasonal scale.</p><p class="take"><strong>PM take</strong>Builds trust, but "higher than usual" can cause drop-offs unless paired with a next step.</p></div>
+          <div class="obs-text"><h4>Price trend indicator</h4><p class="saw"><strong>Observation</strong>A banner saying prices are higher or lower than usual, with a seasonal scale.</p><p class="take"><strong>PM take</strong>Builds trust, but "higher than usual" can cause drop-offs unless paired with a next step.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-lowest-price.png" style="--x:270; --y:680; --w:500"><img src="images/skyscanner/skyscanner-lowest-price.png" alt="Our lowest price line on a Skyscanner card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Lowest price discovery</h4><p class="saw"><strong>What I saw</strong>Each card shows the lowest price; the partner offering it is in a side-scrolling row below the card.</p><p class="take"><strong>PM take</strong>The core value, right on the card.</p></div>
+          <div class="obs-text"><h4>Lowest price discovery</h4><p class="saw"><strong>Observation</strong>Each card shows the lowest price; the partner offering it is in a side-scrolling row below the card.</p><p class="take"><strong>PM take</strong>The core value, right on the card.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-partners.png" style="--x:31; --y:826; --w:620"><img src="images/skyscanner/skyscanner-partners.png" alt="Partner prices under a Skyscanner card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Partner price comparison</h4><p class="saw"><strong>What I saw</strong>A dropdown of other partners and their prices.</p><p class="take"><strong>PM take</strong>Users choose on price and on trust in the platform.</p></div>
+          <div class="obs-text"><h4>Partner price comparison</h4><p class="saw"><strong>Observation</strong>A dropdown of other partners and their prices.</p><p class="take"><strong>PM take</strong>Users choose on price and on trust in the platform.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-gallery.png" style="--x:20; --y:580; --w:560"><img src="images/skyscanner/skyscanner-gallery.png" alt="Swipeable hotel photo with six dots on a Skyscanner card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Swipeable images</h4><p class="saw"><strong>What I saw</strong>At least five images per card.</p><p class="take"><strong>PM take</strong>Better decisions without opening each listing.</p></div>
+          <div class="obs-text"><h4>Swipeable images</h4><p class="saw"><strong>Observation</strong>At least five images per card.</p><p class="take"><strong>PM take</strong>Better decisions without opening each listing.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-partners.png" style="--x:275; --y:842; --w:525"><img src="images/skyscanner/skyscanner-partners.png" alt="Prices with click-out icons on a Skyscanner card" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>Direct redirection</h4><p class="saw"><strong>What I saw</strong>Booking CTAs on the card for every partner.</p><p class="take"><strong>PM take</strong>The shortest funnel, but users may skip reviews and policies.</p></div>
+          <div class="obs-text"><h4>Direct redirection</h4><p class="saw"><strong>Observation</strong>Booking CTAs on the card for every partner.</p><p class="take"><strong>PM take</strong>The shortest funnel, but users may skip reviews and policies.</p></div>
         </article>
         <article class="card obs">
           <a class="shot" href="images/skyscanner/skyscanner-inapp-redirect.png" style="--x:0; --y:60; --w:800"><img src="images/skyscanner/skyscanner-inapp-redirect.png" alt="Agoda opened inside the Skyscanner app" onerror="showPlaceholder(this)"></a>
-          <div class="obs-text"><h4>In-app redirection</h4><p class="saw"><strong>What I saw</strong>Partner sites open inside the app.</p><p class="take"><strong>PM take</strong>Less app switching, but saved logins and payment details may not carry over.</p></div>
+          <div class="obs-text"><h4>In-app redirection</h4><p class="saw"><strong>Observation</strong>Partner sites open inside the app.</p><p class="take"><strong>PM take</strong>Less app switching, but saved logins and payment details may not carry over.</p></div>
         </article>
       </div>
     </div>
